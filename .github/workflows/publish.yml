@@ -22,35 +22,6 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  changelog:
-    name: Generate changelog
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-      - name: Create release
-        uses: ncipollo/release-action@v1.20.0
-        with:
-          allowUpdates: true
-          draft: false
-          makeLatest: true
-          name: ${{ github.ref_name }}
-          token: ${{ github.token }}
-          tag: latest
-          generateReleaseNotes: true
-      - name: Generate changelog
-        uses: smichard/conventional_changelog@2.0.0
-        with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Commit changelog
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add CHANGELOG.md
-          git commit -m "docs: update generated changelog" || echo "No changes to commit"
-          git push
-
   curseforge:
     name: CurseForge publish
     if: >-
