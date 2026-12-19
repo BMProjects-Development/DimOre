@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.Mixin;
 public class PackRepositoryMixin {
     //? if fabric {
     @ModifyVariable(method = "<init>", at = @At("HEAD"), argsOnly = true)
-    private static RepositorySource[] dimore$init(RepositorySource[] sources) {
+    private static RepositorySource[] init(RepositorySource[] sources) {
         var result = Lists.newArrayList(sources);
         result.add(DimOrePackSource.INSTANCE);
         return result.toArray(new RepositorySource[0]);

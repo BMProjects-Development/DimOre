@@ -4,12 +4,12 @@ import com.algorithmlx.dimore.util.ResLoc
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-//$ if >1.21.1 'import net.minecraft.core.HolderLookup' else 'import net.minecraft.core.HolderGetter'
+//$ if >=1.21.6 'import net.minecraft.core.HolderLookup' else 'import net.minecraft.core.HolderGetter'
 import net.minecraft.core.HolderLookup
-//? if >1.21.1 {
-//$ if >=26.2.0 'import net.minecraft.advancements.predicates.DataComponentMatchers' else 'import net.minecraft.advancements.criterion.DataComponentMatchers'
+//? if >=1.21.5 {
+//$ if >=26.2.0 'import net.minecraft.advancements.predicates.DataComponentMatchers' else 'import net.minecraft.advancements.critereon.DataComponentMatchers'
 import net.minecraft.advancements.predicates.DataComponentMatchers
-//$ if >=26.2.0 'import net.minecraft.advancements.predicates.ItemPredicate' else 'import net.minecraft.advancements.criterion.ItemPredicate'
+//$ if >=26.2.0 'import net.minecraft.advancements.predicates.ItemPredicate' else 'import net.minecraft.advancements.critereon.ItemPredicate'
 import net.minecraft.advancements.predicates.ItemPredicate
 import net.minecraft.core.component.DataComponentExactPredicate
 //?} else {
@@ -30,15 +30,15 @@ data class EnchantmentRequire(
     @SerialName("min_level")
     val minLevel: Int
 ): SimpleRequire() {
-    //$ if >1.21.1 'override fun asMC(lookupProvider: HolderLookup.Provider): LootItemCondition.Builder =' else 'override fun asMC(lookupProvider: HolderGetter.Provider): LootItemCondition.Builder ='
+    //$ if >=1.21.6 'override fun asMC(lookupProvider: HolderLookup.Provider): LootItemCondition.Builder =' else 'override fun asMC(lookupProvider: HolderGetter.Provider): LootItemCondition.Builder ='
     override fun asMC(lookupProvider: HolderLookup.Provider): LootItemCondition.Builder =
-        //? if >1.21.1 {
+        //? if >=1.21.5 {
         MatchTool.toolMatches(ItemPredicate.Builder.item().withComponents(
             DataComponentMatchers.Builder.components().exact(
                 DataComponentExactPredicate.builder().expect(
                     DataComponents.ENCHANTMENTS,
                     ItemEnchantments.Mutable(ItemEnchantments.EMPTY).apply {
-                        this.set(lookupProvider.getOrThrow(
+                        this.set(lookupProvider.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(
                             ResourceKey.create(Registries.ENCHANTMENT, ResLoc.parse(enchantment))
                         ), minLevel)
                     }.toImmutable()

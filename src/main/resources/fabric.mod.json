@@ -14,7 +14,7 @@
   "environment": "*",
   "depends": {
     "fabricloader": ">=${fabric_loader}",
-    "minecraft": "~${minecraftVersion}",
+    "minecraft": ["${fabric_minecraft_versions}"],
     "java": ">=${java_version}",
     "fabric-api": ">=${fabric_api}",
     "fabric-language-kotlin": ">=${flk_version}"

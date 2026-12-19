@@ -20,5 +20,5 @@ enum class OreTypes(
     LAPIS({ Blocks.LAPIS_ORE }, UniformInt.of(2, 5)),
     DIAMOND({ Blocks.DIAMOND_ORE }, UniformInt.of(3, 7)),
     EMERALD({ Blocks.EMERALD_ORE }, UniformInt.of(3, 7)),
-    REDSTONE({ Blocks.REDSTONE_ORE })
+    REDSTONE({ Blocks.REDSTONE_ORE }, UniformInt.of(1, 5))
 }

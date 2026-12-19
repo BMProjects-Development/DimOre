@@ -124,7 +124,8 @@ data class DimensionalOresConfig(
 
         @JsonComment(["Minimum tool level: wood, stone, iron or diamond."])
         @SerialName("tool_level")
-        override val toolLevel: MiningLevel = MiningLevel.DIAMOND
+        override val toolLevel: MiningLevel = MiningLevel.DIAMOND,
+        val overlay: String = ""
     ) : DimensionOreConfig, MiningConfiguration
 
     companion object {

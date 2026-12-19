@@ -4,6 +4,7 @@
   "package": "com.algorithmlx.dimore.mixin",
   "refmap": "dimore.refmap.json",
   "compatibilityLevel": "JAVA_17",
+  "client": ["OreAtlasMixin"],
   "mixins": [
     "LootDataManagerMixin",
     "PackRepositoryMixin"

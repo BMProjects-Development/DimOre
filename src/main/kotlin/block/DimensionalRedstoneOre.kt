@@ -11,7 +11,11 @@ import net.minecraft.world.level.block.RedStoneOreBlock
 class DimensionalRedstoneOre(
     override val oreDimensionType: OreDimensionType,
     properties: Properties
-): RedStoneOreBlock(properties), DimensionOre {
+): RedStoneOreBlock(
+    //? if >=26.4.0
+    //com.algorithmlx.dimore.util.OreTypes.REDSTONE.experienceDrop,
+    properties
+), DimensionOre {
     override fun getName(): MutableComponent = if (oreDimensionType is NameTarget) buildName(oreDimensionType) else super.getName()
     override val oreType: OreType = OreTypes.REDSTONE
 }

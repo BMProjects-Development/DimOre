@@ -25,6 +25,8 @@ class DimOreModifier : BiomeModifier {
     private val invalidSelectors = mutableSetOf<String>()
 
     override fun modify(
+        //? if >=26.4.0
+        //registries: net.minecraft.core.RegistryAccess,
         biome: Holder<Biome>,
         phase: BiomeModifier.Phase,
         builder: ModifiableBiomeInfo.BiomeInfo.Builder

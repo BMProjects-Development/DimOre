@@ -2,11 +2,14 @@ import gg.meza.stonecraft.mod
 import me.modmuss50.mpp.ReleaseType
 
 val publishType = if (mod.hasProp("build.release_type")) mod.prop("build.release_type") else null
-val kotlinVersion: String by rootProject
-val allSupportedMC = mutableListOf<String>().apply {
-    if (mod.hasProp("minecraft_version.additional"))
-        this.addAll(mod.prop("minecraft_version.additional").split(',').map { it.trim() }.filter { it.isNotEmpty() })
-}
+val kotlinVersion = rootProject.property("kotlinVersion") as String
+val supportedMinecraft = buildList {
+    add(mod.minecraftVersion)
+    if (mod.hasProp("minecraft_version.additional")) {
+        addAll(mod.prop("minecraft_version.additional").split(','))
+    }
+}.map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+    .sortedBy { version -> version.split('.').joinToString(".") { it.padStart(10, '0') } }
 
 plugins {
     id("gg.meza.stonecraft")
@@ -27,7 +30,7 @@ loom {
 
 dependencies {
     if (mod.isFabric) {
-        val flkVersion = mod.prop("mod.depend.flk_version").toString()
+        val flkVersion = mod.prop("mod.depend.flk_version")
 
         implementMod("net.fabricmc:fabric-language-kotlin:$flkVersion+kotlin.$kotlinVersion")
     } else {
@@ -40,9 +43,11 @@ dependencies {
 modSettings {
     val replaces = mutableMapOf(
         "fabric_loader" to mod.prop("loader_version"), "java_version" to java.toolchain.languageVersion.get().toString(),
+        "fabric_minecraft_versions" to supportedMinecraft.joinToString("\",\""),
+        "neoforge_minecraft_versions" to supportedMinecraft.joinToString(",") { "[$it]" },
         "fabric_api" to mod.prop("fabric_version"),
         "flk_version" to "${mod.prop("mod.depend.flk_version")}+kotlin.$kotlinVersion",
-        "neoforge_version" to mod.prop("loader_version"), "klf_version" to mod.prop("mod.depend.klf_version")
+        "neoforge_version" to mod.prop("neoforge_version"), "klf_version" to mod.prop("mod.depend.klf_version")
     )
     variableReplacements.putAll(replaces)
 }
@@ -93,8 +98,6 @@ publishMods {
     val curseProject: String? = if (mod.hasProp("publish.curseforge.project_id")) mod.prop("publish.curseforge.project_id") else null
     val curseToken = System.getenv("CURSEFORGE_TOKEN")
 
-    val uniqueVersions = (listOf(mod.minecraftVersion) + allSupportedMC).distinct()
-
     if (modrinthToken != null && modrinthProject != null) modrinth {
         projectId = modrinthProject
         accessToken = modrinthToken
@@ -104,7 +107,7 @@ publishMods {
             requires(*depends.toTypedArray())
         }
 
-        minecraftVersions.set(uniqueVersions)
+        minecraftVersions.set(supportedMinecraft)
     }
 
     if (curseToken != null && curseProject != null) curseforge {
@@ -118,7 +121,7 @@ publishMods {
             requires(*depends.toTypedArray())
         }
 
-        minecraftVersions.set(uniqueVersions)
+        minecraftVersions.set(supportedMinecraft)
     }
 }
 

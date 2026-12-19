@@ -1,5 +1,3 @@
 package com.algorithmlx.dimore
 
-fun initClient() {
-
-}
+fun initClient() {}

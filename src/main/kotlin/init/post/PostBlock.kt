@@ -77,7 +77,10 @@ data class PostBlock(
         "Block generation settings"
     ])
     @SerialName("generation")
-    val generationSettings: GenerationSettings
+    val generationSettings: GenerationSettings,
+    val overlay: String = "",
+    @SerialName("base_texture")
+    val baseTexture: String = ""
 ) {
     @Serializable
     data class GenerationSettings(
@@ -178,7 +181,7 @@ data class PostBlock(
         fun asBlockBehaviourProperties(forceCorrectTool: Boolean = false): BlockBehaviour.Properties =
             BlockBehaviour.Properties.of().apply {
                 if (noCollision)
-                    //$ if >1.21.1 'this.noCollision()' else 'this.noCollission()'
+                    //$ if >=1.21.9 'this.noCollision()' else 'this.noCollission()'
                     this.noCollision()
                 if (noOcclusion) this.noOcclusion()
                 if (friction != 0F) this.friction(friction)

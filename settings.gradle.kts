@@ -20,9 +20,9 @@ pluginManagement {
 }
 
 plugins {
-    id("dev.kikugie.stonecutter") version "0.9.8"
-    id("gg.meza.stonecraft") version "1.13.1"
-    id("org.gradle.toolchains.foojay-resolver-convention") version "0.8.0"
+    id("dev.kikugie.stonecutter") version "0.10.1"
+    id("gg.meza.stonecraft") version "1.15.14"
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1+"
 }
 
 stonecutter {
@@ -35,26 +35,17 @@ stonecutter {
         }
 
         rootProject.projectDir.resolve("versions/dependencies")
-            .listFiles()
-            .filter { !it.isDirectory }
-            .filter {
+            .listFiles().orEmpty()
+            .filter { it.isFile && it.extension == "properties" }
+            .sortedBy { it.name }
+            .forEach { file ->
                 val props = Properties()
-                props.load(it.absoluteFile.inputStream())
-                !props.containsKey("build.ignore") || props.getProperty("build.ignore", "false") != "true"
-            }.forEach {
-                val props = Properties()
-                props.load(it.absoluteFile.inputStream())
-
-                val fileName = it.name
-
-                if (!props.containsKey("mod.platforms")) {
-                    throw NullPointerException("mod.platforms is required for compile! Problem file: $fileName")
-                }
-
-                val platforms = props.getProperty("mod.platforms").split(',')
-                val platformVersion = fileName.substringBeforeLast(".")
-
-                mc(platformVersion, *platforms.toTypedArray())
+                file.inputStream().use { props.load(it) }
+                if (props.getProperty("build.ignore").toBoolean()) return@forEach
+                val platforms = props.getProperty("mod.platforms").orEmpty()
+                    .split(',').map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+                require(platforms.isNotEmpty()) { "Missing mod.platforms in $file" }
+                mc(file.nameWithoutExtension, *platforms.toTypedArray())
             }
     }
 
