@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - gradle version compiler [mr] [cf] [`7530aef`](https://github.com/BMProjects-Development/DimOre/commit/7530aef)
 
 ### Documentation
+- update generated changelog [`9f5a621`](https://github.com/BMProjects-Development/DimOre/commit/9f5a621)
 - update generated changelog [`d04fc47`](https://github.com/BMProjects-Development/DimOre/commit/d04fc47)
 - update generated changelog [`3416c4b`](https://github.com/BMProjects-Development/DimOre/commit/3416c4b)
 - update generated changelog [`44a5eba`](https://github.com/BMProjects-Development/DimOre/commit/44a5eba)
@@ -109,6 +110,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - [mr] [cf] bump version [`15b40e0`](https://github.com/BMProjects-Development/DimOre/commit/15b40e0)
 
 ### Other
+- Update README.md [`0a7aad1`](https://github.com/BMProjects-Development/DimOre/commit/0a7aad1)
+- desc [`187b1ca`](https://github.com/BMProjects-Development/DimOre/commit/187b1ca)
 - Merge branch 'stonecutter' of https://github.com/bmprojects-development/dimore into stonecutter [`f726a85`](https://github.com/BMProjects-Development/DimOre/commit/f726a85)
 - custom ores picture [`5130933`](https://github.com/BMProjects-Development/DimOre/commit/5130933)
 - Logo [`5a2103f`](https://github.com/BMProjects-Development/DimOre/commit/5a2103f)
