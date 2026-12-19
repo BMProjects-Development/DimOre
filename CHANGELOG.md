@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - gradle version compiler [mr] [cf] [`7530aef`](https://github.com/BMProjects-Development/DimOre/commit/7530aef)
 
 ### Documentation
+- update generated changelog [`fc4b6bf`](https://github.com/BMProjects-Development/DimOre/commit/fc4b6bf)
 - update generated changelog [`637d1a6`](https://github.com/BMProjects-Development/DimOre/commit/637d1a6)
 - update generated changelog [`3f5a16e`](https://github.com/BMProjects-Development/DimOre/commit/3f5a16e)
 - update generated changelog [`7f49072`](https://github.com/BMProjects-Development/DimOre/commit/7f49072)
@@ -103,6 +104,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - [mr] [cf] bump version [`15b40e0`](https://github.com/BMProjects-Development/DimOre/commit/15b40e0)
 
 ### Other
+- [mr][cf] 26.4 port. Ore mining fixes on previous versions. Overlay textures [`948c17a`](https://github.com/BMProjects-Development/DimOre/commit/948c17a)
+- [mr][cf] 26.4 port. Ore mining fixes on previous versions. Overlay textures [`ce0d5a1`](https://github.com/BMProjects-Development/DimOre/commit/ce0d5a1)
 - [mr][cf] 26.3 [`31dc36e`](https://github.com/BMProjects-Development/DimOre/commit/31dc36e)
 - [cf] Merge... [`ac561c1`](https://github.com/BMProjects-Development/DimOre/commit/ac561c1)
 - Merge remote-tracking branch 'origin/stonecutter' into stonecutter [`b4c4d57`](https://github.com/BMProjects-Development/DimOre/commit/b4c4d57)
