@@ -27,6 +27,6 @@ Want to create your own ores? It's possible! The mod supports ore creation witho
 
 ---
 
-handmade work, you can find images sources (pdn files) [here](https://github.com/BMProjects-Development/DimOre/tree/stonecutter/img). protected by ARR
+handmade work, you can find images sources (pdn files) [here](./img). protected by ARR
 
 sorry, i don't know how to come up with a more interesting description, but i've described what's in mod
