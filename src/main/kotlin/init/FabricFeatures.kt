@@ -2,6 +2,7 @@ package com.algorithmlx.dimore.init
 
 //? if fabric {
 import com.algorithmlx.dimore.ModId
+import com.algorithmlx.dimore.init.Registry as DimOreRegistry
 import com.algorithmlx.dimore.init.config.DimOreConfigManager
 import com.algorithmlx.dimore.util.OreCatalog
 import com.algorithmlx.dimore.util.ResLoc
@@ -44,7 +45,7 @@ object FabricFeatures {
             createFeature(cfReg, pfReg, ore.id, block, ore.dimensionType, ore.settings)
         }
 
-        com.algorithmlx.dimore.init.Registry.getPostBlocks().forEach { (id, block) ->
+        DimOreRegistry.getPostBlocks().forEach { (id, block) ->
             val settings = block.generationSettings
             val generationConfig = settings.config
 

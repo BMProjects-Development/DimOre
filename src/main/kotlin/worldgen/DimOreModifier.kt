@@ -11,6 +11,8 @@ import com.algorithmlx.dimore.util.OrePlacementConfig
 import com.algorithmlx.dimore.util.ResLoc
 import com.mojang.serialization.MapCodec
 import net.minecraft.core.Holder
+//? if >=26.4.0
+//import net.minecraft.core.RegistryAccess
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.tags.TagKey
@@ -26,7 +28,7 @@ class DimOreModifier : BiomeModifier {
 
     override fun modify(
         //? if >=26.4.0
-        //registries: net.minecraft.core.RegistryAccess,
+        //registries: RegistryAccess,
         biome: Holder<Biome>,
         phase: BiomeModifier.Phase,
         builder: ModifiableBiomeInfo.BiomeInfo.Builder

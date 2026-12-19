@@ -13,7 +13,7 @@ class DimensionalRedstoneOre(
     properties: Properties
 ): RedStoneOreBlock(
     //? if >=26.4.0
-    //com.algorithmlx.dimore.util.OreTypes.REDSTONE.experienceDrop,
+    //OreTypes.REDSTONE.experienceDrop,
     properties
 ), DimensionOre {
     override fun getName(): MutableComponent = if (oreDimensionType is NameTarget) buildName(oreDimensionType) else super.getName()

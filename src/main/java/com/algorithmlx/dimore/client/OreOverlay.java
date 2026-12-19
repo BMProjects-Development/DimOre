@@ -1,5 +1,6 @@
 package com.algorithmlx.dimore.client;
 
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -25,8 +26,8 @@ public final class OreOverlay {
         var result = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
         var graphics = result.createGraphics();
         try {
-            graphics.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION,
-                java.awt.RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
+            graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
             graphics.drawImage(base, 0, 0, size, size, null);
             graphics.drawImage(overlay, 0, 0, size, size, null);
         } finally {

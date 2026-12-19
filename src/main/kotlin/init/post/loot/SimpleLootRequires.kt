@@ -6,11 +6,17 @@ import kotlinx.serialization.Serializable
 
 //$ if >=1.21.6 'import net.minecraft.core.HolderLookup' else 'import net.minecraft.core.HolderGetter'
 import net.minecraft.core.HolderLookup
-//? if >=1.21.5 {
-//$ if >=26.2.0 'import net.minecraft.advancements.predicates.DataComponentMatchers' else 'import net.minecraft.advancements.critereon.DataComponentMatchers'
+//? if >=26.2.0 {
 import net.minecraft.advancements.predicates.DataComponentMatchers
-//$ if >=26.2.0 'import net.minecraft.advancements.predicates.ItemPredicate' else 'import net.minecraft.advancements.critereon.ItemPredicate'
 import net.minecraft.advancements.predicates.ItemPredicate
+//?} elif >=1.21.11 {
+/*import net.minecraft.advancements.criterion.DataComponentMatchers
+import net.minecraft.advancements.criterion.ItemPredicate
+*///?} elif >=1.21.5 {
+/*import net.minecraft.advancements.critereon.DataComponentMatchers
+import net.minecraft.advancements.critereon.ItemPredicate
+*///?}
+//? if >=1.21.5 {
 import net.minecraft.core.component.DataComponentExactPredicate
 //?} else {
 /*import net.minecraft.advancements.critereon.ItemPredicate
