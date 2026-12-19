@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - gradle version compiler [mr] [cf] [`7530aef`](https://github.com/BMProjects-Development/DimOre/commit/7530aef)
 
 ### Documentation
+- update generated changelog [`3416c4b`](https://github.com/BMProjects-Development/DimOre/commit/3416c4b)
 - update generated changelog [`44a5eba`](https://github.com/BMProjects-Development/DimOre/commit/44a5eba)
 - update generated changelog [`507b3a4`](https://github.com/BMProjects-Development/DimOre/commit/507b3a4)
 - update generated changelog [`4643a14`](https://github.com/BMProjects-Development/DimOre/commit/4643a14)
@@ -107,6 +108,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - [mr] [cf] bump version [`15b40e0`](https://github.com/BMProjects-Development/DimOre/commit/15b40e0)
 
 ### Other
+- Logo [`5a2103f`](https://github.com/BMProjects-Development/DimOre/commit/5a2103f)
 - Merge branch 'stonecutter' of https://github.com/bmprojects-development/dimore into stonecutter [`608d50d`](https://github.com/BMProjects-Development/DimOre/commit/608d50d)
 - Logo [`820066f`](https://github.com/BMProjects-Development/DimOre/commit/820066f)
 - [cf][mr] Compile Fix [`5fd10e4`](https://github.com/BMProjects-Development/DimOre/commit/5fd10e4)
